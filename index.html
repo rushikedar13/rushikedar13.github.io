@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rushikesh Kedar — Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Rushikesh Kedar — Computer Science & Engineering graduate skilled in Java, Python, JavaScript, React.js, Node.js, REST APIs, and databases."
+  />
+  <meta name="author" content="Rushikesh Kedar" />
+  <meta property="og:title" content="Rushikesh Kedar — Software Developer" />
+  <meta
+    property="og:description"
+    content="Full-stack & backend software developer portfolio featuring projects in MERN Stack, PHP/MySQL, Java, and core CS."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0f14" />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232dd4bf' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%232dd4bf'%3ERK%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('rk-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Rushikesh Kedar Home">
+        <span class="brand-mark">RK</span>
+        <span class="brand-text">rushikesh<span class="accent">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-sm btn-outline nav-resume"
+          href="Rushikesh_Kedar_Resume_SD.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <button
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a
+          class="btn btn-primary"
+          href="Rushikesh_Kedar_Resume_SD.pdf"
+          download="Rushikesh_Kedar_Resume_SD.pdf"
+        >
+          Download Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to Software Developer Roles · Pune, India
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span class="gradient-text">Rushikesh Kedar</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Computer Science &amp; Engineering graduate building reliable full-stack applications,
+            REST APIs, and database-driven systems with <span class="mono-inline">Java</span>,
+            <span class="mono-inline">React.js</span>, <span class="mono-inline">Node.js</span>,
+            and <span class="mono-inline">SQL</span>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              href="Rushikesh_Kedar_Resume_SD.pdf"
+              download="Rushikesh_Kedar_Resume_SD.pdf"
+              class="btn btn-outline"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/rushikesh-kedar-2511b5390" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:rushikedar1394@gmail.com" aria-label="Email Rushikesh Kedar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer Profile Code Card -->
+        <aside class="hero-visual reveal" aria-label="Developer profile summary card">
+          <div class="code-card">
+            <div class="code-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="file-name">rushikesh.config.js</span>
+              <span class="card-tag">JS</span>
+            </div>
+            <pre class="code-block"><code><span class="tok-kw">const</span> <span class="tok-var">developer</span> = {
+  <span class="tok-key">name</span>: <span class="tok-str">"Rushikesh Kedar"</span>,
+  <span class="tok-key">role</span>: <span class="tok-str">"Software Developer"</span>,
+  <span class="tok-key">location</span>: <span class="tok-str">"Pune, Maharashtra, IN"</span>,
+  <span class="tok-key">degree</span>: <span class="tok-str">"B.E. CSE (2023–2026)"</span>,
+  <span class="tok-key">cgpa</span>: <span class="tok-num">8.25</span>,
+  <span class="tok-key">stack</span>: [
+    <span class="tok-str">"Java"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"JavaScript"</span>,
+    <span class="tok-str">"React.js"</span>, <span class="tok-str">"Node.js"</span>, <span class="tok-str">"Express.js"</span>,
+    <span class="tok-str">"MySQL"</span>, <span class="tok-str">"MongoDB"</span>, <span class="tok-str">"PostgreSQL"</span>
+  ],
+  <span class="tok-key">focus</span>: <span class="tok-str">"REST APIs &amp; Full-Stack Apps"</span>,
+  <span class="tok-key">availableForWork</span>: <span class="tok-bool">true</span>
+};</code></pre>
+            <div class="code-card-footer">
+              <span class="footer-pill">
+                <span class="pulse-mini" aria-hidden="true"></span>
+                Building scalable systems
+              </span>
+              <span class="mono-dim">UTF-8 · v2026</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="stats-section reveal" aria-label="Highlights">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value">8.25<span class="stat-unit">/10</span></span>
+            <span class="stat-label">B.E. CSE CGPA</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">3+</span>
+            <span class="stat-label">Full-Stack Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">8</span>
+            <span class="stat-label">Core Skill Domains</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">4+</span>
+            <span class="stat-label">Certifications &amp; Internships</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / About</span>
+          <h2 class="section-title">Engineering software that is clean, testable, and built to last.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Computer Science and Engineering graduate with hands-on experience in Java, Python,
+              JavaScript, REST APIs, databases, and full-stack development.
+            </p>
+            <p>
+              Experienced in building and debugging software applications using React.js, Node.js,
+              Express.js, MongoDB, and MySQL, with a strong foundation in Data Structures, Algorithms,
+              OOP, DBMS, and problem-solving.
+            </p>
+            <p>
+              Familiar with Git, Agile/Scrum, software testing, CI/CD concepts, AWS, and SDLC
+              practices. Seeking a Software Developer role to apply technical skills and contribute
+              to reliable, scalable software solutions.
+            </p>
+          </div>
+
+          <div class="about-cards reveal">
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Full-Stack Development</h3>
+                <p>End-to-end applications across React.js, Node.js, Express.js, PHP, and RESTful APIs.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Database Engineering</h3>
+                <p>Schema design, CRUD workflows, SQL joins, and indexing across MySQL, MongoDB, and PostgreSQL.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Testing &amp; Debugging</h3>
+                <p>Unit and integration testing, Selenium WebDriver, TestNG, root-cause debugging, and validation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / Experience</span>
+          <h2 class="section-title">Practical industry experience.</h2>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="role-badge">Internship</span>
+                  <h3>Java Developer Intern</h3>
+                  <p class="company">Compilers Technologies · Amravati</p>
+                </div>
+                <span class="date-pill">Jul 2022 – Sep 2022</span>
+              </div>
+
+              <ul class="detail-list">
+                <li>
+                  Developed application components using <strong>Java, Java Swing, JDBC, Servlets, and JSP</strong>,
+                  applying OOP and software development practices.
+                </li>
+                <li>
+                  Implemented database-driven functionality using <strong>SQL, JDBC, relational databases, and CRUD operations</strong>
+                  for application workflows.
+                </li>
+                <li>
+                  Debugged defects, performed functional testing and data validation, identified root causes,
+                  and implemented fixes using <strong>SDLC and error-handling practices</strong>.
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Java Swing</span>
+                <span class="tag">JDBC</span>
+                <span class="tag">Servlets &amp; JSP</span>
+                <span class="tag">SQL</span>
+                <span class="tag">OOP</span>
+                <span class="tag">Functional Testing</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-kicker">03 / Projects</span>
+            <h2 class="section-title">Selected engineering work.</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by stack">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="mern" role="tab" aria-selected="false">MERN Stack</button>
+            <button class="filter-btn" type="button" data-filter="php" role="tab" aria-selected="false">PHP / MySQL</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="mern">
+            <div class="project-top">
+              <span class="project-index">01</span>
+              <span class="stack-pill">MERN Stack</span>
+            </div>
+            <h3>AI Resume Builder</h3>
+            <p class="project-tagline">
+              AI-powered full-stack resume platform with REST APIs, data processing, and job matching.
+            </p>
+            <ul class="project-highlights">
+              <li>Authentication, resume management, and automated resume content generation</li>
+              <li>ATS analysis and job-description matching workflows</li>
+              <li>Backend validation, API integration, and MongoDB operations</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">React.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">REST APIs</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-text open-project-modal" type="button" data-project="ai-resume-builder">
+                View details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <a class="icon-link" href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer" aria-label="View Rushikesh Kedar on GitHub">
+                GitHub
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="mern">
+            <div class="project-top">
+              <span class="project-index">02</span>
+              <span class="stack-pill">MERN Stack</span>
+            </div>
+            <h3>Dropidex</h3>
+            <p class="project-tagline">
+              Intercity Goods Transportation System designed for end-to-end logistics workflows.
+            </p>
+            <ul class="project-highlights">
+              <li>Full-stack web application built with React.js, Node.js, Express.js, and MongoDB</li>
+              <li>API integration, data processing, validation, and structured error handling</li>
+              <li>Iterative debugging across frontend, backend, API, and database layers with Git</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">React.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Git/GitHub</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-text open-project-modal" type="button" data-project="dropidex">
+                View details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <a class="icon-link" href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer" aria-label="View Rushikesh Kedar on GitHub">
+                GitHub
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="php">
+            <div class="project-top">
+              <span class="project-index">03</span>
+              <span class="stack-pill">PHP, MySQL</span>
+            </div>
+            <h3>Mark Ease</h3>
+            <p class="project-tagline">
+              Web-based Student Marks Management System with relational database workflows.
+            </p>
+            <ul class="project-highlights">
+              <li>Built using PHP, MySQL, HTML, CSS, and JavaScript</li>
+              <li>CRUD operations, SQL queries, relational workflows, and data validation</li>
+              <li>Functional testing, debugging, error handling, and workflow verification</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-text open-project-modal" type="button" data-project="mark-ease">
+                View details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <a class="icon-link" href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer" aria-label="View Rushikesh Kedar on GitHub">
+                GitHub
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / Technical Skills</span>
+          <h2 class="section-title">Tools, languages, and foundations.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Programming</h3>
+              <span class="skill-count">05</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">C++</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Core CS</h3>
+              <span class="skill-count">05</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Data Structures &amp; Algorithms</span>
+              <span class="tag">Object-Oriented Programming</span>
+              <span class="tag">DBMS</span>
+              <span class="tag">Operating Systems</span>
+              <span class="tag">Computer Networks</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Web Development</h3>
+              <span class="skill-count">08</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">React.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Backend Development</span>
+              <span class="tag">API Integration</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Database</h3>
+              <span class="skill-count">08</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">MySQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Database Design</span>
+              <span class="tag">CRUD Operations</span>
+              <span class="tag">Joins</span>
+              <span class="tag">Indexing</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Testing</h3>
+              <span class="skill-count">06</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Unit Testing</span>
+              <span class="tag">Integration Testing</span>
+              <span class="tag">TestNG</span>
+              <span class="tag">Selenium WebDriver</span>
+              <span class="tag">Test Automation</span>
+              <span class="tag">Debugging</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Software Engineering</h3>
+              <span class="skill-count">06</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">SDLC</span>
+              <span class="tag">Agile/Scrum</span>
+              <span class="tag">Code Review</span>
+              <span class="tag">Bug Tracking</span>
+              <span class="tag">Problem Solving</span>
+              <span class="tag">CI/CD Concepts</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Tools</h3>
+              <span class="skill-count">05</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Maven</span>
+              <span class="tag">Postman</span>
+              <span class="tag">VS Code</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <h3>Data &amp; Cloud</h3>
+              <span class="skill-count">05</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">AWS</span>
+              <span class="tag">Data Processing</span>
+              <span class="tag">Analytics</span>
+              <span class="tag">Cloud Computing Concepts</span>
+              <span class="tag">Distributed Systems Concepts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 / Education &amp; Certifications</span>
+          <h2 class="section-title">Academic foundation and credentials.</h2>
+        </div>
+
+        <div class="edu-cert-grid">
+          <!-- Education -->
+          <div class="column-block reveal">
+            <h3 class="column-title">Education</h3>
+            <div class="edu-list">
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h4>Sipna College of Engineering and Technology, Amravati</h4>
+                  <span class="date-pill">2023 – 2026</span>
+                </div>
+                <p class="edu-degree">Bachelor of Engineering (B.E.) in Computer Science and Engineering</p>
+                <span class="score-badge">CGPA: 8.25 / 10</span>
+              </article>
+
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h4>Government Polytechnic, Amravati</h4>
+                  <span class="date-pill">2020 – 2023</span>
+                </div>
+                <p class="edu-degree">Diploma in Computer Engineering</p>
+                <span class="score-badge">Percentage: 82.05%</span>
+              </article>
+
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h4>The New Era High School, Jalgaon Jamod</h4>
+                  <span class="date-pill">2019 – 2020</span>
+                </div>
+                <p class="edu-degree">SSC – Maharashtra State Board</p>
+                <span class="score-badge">Percentage: 88.60%</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="column-block reveal">
+            <h3 class="column-title">Certifications</h3>
+            <div class="cert-list">
+              <article class="cert-card">
+                <div class="cert-icon" aria-hidden="true">HR</div>
+                <div>
+                  <h4>HackerRank</h4>
+                  <p>Java, SQL</p>
+                </div>
+              </article>
+
+              <article class="cert-card">
+                <div class="cert-icon" aria-hidden="true">UD</div>
+                <div>
+                  <h4>Udemy</h4>
+                  <p>Git &amp; GitHub Fundamentals</p>
+                </div>
+              </article>
+
+              <article class="cert-card">
+                <div class="cert-icon" aria-hidden="true">AI</div>
+                <div>
+                  <h4>AICTE Virtual Internships</h4>
+                  <p>Android Developer Virtual Internship · AI-ML Virtual Internship</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="resume-callout">
+              <div>
+                <h4>Want the printable PDF version?</h4>
+                <p>Download my one-page Software Developer resume directly.</p>
+              </div>
+              <a
+                class="btn btn-primary btn-sm"
+                href="Rushikesh_Kedar_Resume_SD.pdf"
+                download="Rushikesh_Kedar_Resume_SD.pdf"
+              >
+                Download PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 / Contact</span>
+          <h2 class="section-title">Let’s build something reliable together.</h2>
+          <p class="section-desc">
+            I’m open to full-time Software Developer opportunities, internships, and collaborative
+            projects. Reach out directly or send a quick message below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-row">
+                <a href="mailto:rushikedar1394@gmail.com">rushikedar1394@gmail.com</a>
+                <button class="copy-btn" type="button" id="copyEmailBtn" data-copy="rushikedar1394@gmail.com" aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-label">Phone</span>
+              <div class="contact-value-row">
+                <a href="tel:+918485863058">+91 8485863058</a>
+                <button class="copy-btn" type="button" data-copy="+918485863058" aria-label="Copy phone number">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-label">Location</span>
+              <p class="contact-static">Pune, Maharashtra, India</p>
+            </div>
+
+            <div class="contact-links">
+              <a class="btn btn-outline btn-sm" href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/rushikesh-kedar-2511b5390" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Rushikesh, I'd love to connect about a Software Developer role..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Compose Email
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+            <p class="form-note">Opens your default email client with the message pre-filled — no server required.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Rushikesh Kedar. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#home" class="back-to-top" aria-label="Back to top">
+        Back to top ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <span class="stack-pill" id="modalStack"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-subtitle" id="modalSubtitle"></p>
+      <ul class="detail-list" id="modalBullets"></ul>
+      <div class="tag-row" id="modalTags"></div>
+      <div class="modal-footer">
+        <a class="btn btn-primary btn-sm" href="https://github.com/rushikedar13" target="_blank" rel="noopener noreferrer">
+          View GitHub Profile
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+        <button class="btn btn-outline btn-sm" id="modalDoneBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
